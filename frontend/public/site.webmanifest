@@ -1,0 +1,10 @@
+{
+  "name": "ReviewGuard",
+  "short_name": "ReviewGuard",
+  "description": "Verifiable evidence on reviews, on GenLayer Studio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e9eef0",
+  "theme_color": "#0b5d6b",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
