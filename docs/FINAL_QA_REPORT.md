@@ -29,6 +29,6 @@
 | 9–10 | Writes and tx tracked by exact hash | ✔ implemented and tested with simulations |
 | 11–14 | Accepted≠finalized, no false success, exact identity, concurrency | ✔ tested |
 | 15 | Loading/error/empty/success states | ✔ |
-| 16–17 | Responsive and polished design | ◐ carefully designed, **no visual verification in a browser** |
-| 18 | Tests and build run | ✔ (179 tests, tsc, build, `next start`) |
+| 16–17 | Responsive and polished design | ✔ inspected in headless Chrome at 3 widths and overflow-checked at 8 (TRUSTGUARD_VISUAL_QA.md); Safari/Firefox not checked |
+| 18 | Tests and build run | ✔ (186 tests, tsc, build, `next start`) |
 | 19–20 | Limitations documented, independent review | ✔ |

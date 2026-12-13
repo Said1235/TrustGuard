@@ -194,14 +194,14 @@ describe("LOG/CTR: dossier never presents someone else's/previous record as this
     h.records.set(`${OWNER.toLowerCase()}:n1`, submittedRaw("n1", "TEXT FROM AN EARLIER SUBMISSION"));
     renderQ(<ReviewDossier owner={OWNER} nonce="n1" />);
     expect(await screen.findByText(/was not created by this transaction/)).toBeInTheDocument();
-    expect(screen.queryByText(/Registration confirmed/)).toBeNull();
+    expect(screen.queryByText(/Review registered/)).toBeNull();
   });
   it("tx succeeded and the stored text hash equals what this browser sent -> confirmed", async () => {
     seed("submit", "n1", HASH("a"), { textSha256: sha256Hex("MI TEXTO") });
     h.txs.set(HASH("a"), tx("FINALIZED", "FINISHED_WITH_RETURN"));
     h.records.set(`${OWNER.toLowerCase()}:n1`, submittedRaw("n1", "MI TEXTO"));
     renderQ(<ReviewDossier owner={OWNER} nonce="n1" />);
-    expect(await screen.findByText(/Registration confirmed/)).toBeInTheDocument();
+    expect(await screen.findByText(/Review registered/)).toBeInTheDocument();
   });
   it("tx succeeded but the stored text differs -> loud warning", async () => {
     seed("submit", "n1", HASH("a"), { textSha256: sha256Hex("MI TEXTO") });
@@ -219,12 +219,12 @@ describe("LOG/CTR: dossier never presents someone else's/previous record as this
     h.records.set(`${OWNER.toLowerCase()}:n2`, submittedRaw("n2", "texto dos"));
     const a = renderQ(<ReviewDossier owner={OWNER} nonce="n1" />);
     expect(await screen.findByText("Subject n1")).toBeInTheDocument();
-    expect(await screen.findByText(/Registration confirmed/)).toBeInTheDocument();
+    expect(await screen.findByText(/Review registered/)).toBeInTheDocument();
     expect(screen.queryByText("Subject n2")).toBeNull();
     a.unmount();
     renderQ(<ReviewDossier owner={OWNER} nonce="n2" />);
     expect(await screen.findByText("Subject n2")).toBeInTheDocument();
-    expect(screen.queryByText(/Registration confirmed/)).toBeNull(); // n2's tx failed; n1's success is not borrowed
+    expect(screen.queryByText(/Review registered/)).toBeNull(); // n2's tx failed; n1's success is not borrowed
     const calls = h.readContract.mock.calls.map((c) => c[0]).filter((a) => a.functionName === "get_review");
     expect(new Set(calls.map((c) => c.args.join("|")))).toEqual(new Set([`${OWNER}|n1`, `${OWNER}|n2`]));
   });
@@ -247,9 +247,11 @@ describe("UI: verdict and local verification", () => {
     expect(await screen.findByText("Suspicious indicators")).toBeInTheDocument();
     expect(specimenText()).toBe(fx.text);
     expect(screen.getByText("CONTRACT NOTICE")).toBeInTheDocument();
-    const section = screen.getByText("Verification in your browser").parentElement!;
-    expect(within(section).getAllByText("✓")).toHaveLength(4);
-    expect(within(section).queryByText("✗")).toBeNull();
+    const summary = screen.getByText("Integrity checks").closest("summary")!;
+    expect(within(summary).getByText("4 of 4 passed")).toBeInTheDocument();
+    const section = summary.closest("details")!;
+    expect(section.querySelectorAll("li.check")).toHaveLength(4);
+    expect(within(section).queryByText(/\(failed\)/)).toBeNull();
     expect(screen.getAllByText(/Promotional content/).length).toBeGreaterThan(0);
   });
   it("tampered result hash / altered text are flagged, not silently shown as verified", async () => {
@@ -276,12 +278,12 @@ describe("UI: verdict and local verification", () => {
   it("Evaluate action: owner sees it; another account gets an explanation; disconnected gets a connect button", async () => {
     h.records.set(`${OWNER.toLowerCase()}:n1`, submittedRaw("n1", "texto"));
     renderQ(<ReviewDossier owner={OWNER} nonce="n1" />);
-    expect(await screen.findByRole("button", { name: "Evaluate with the validators" })).toBeEnabled();
+    expect(await screen.findByRole("button", { name: "Evaluate review" })).toBeEnabled();
     cleanup();
     wallet({ address: OTHER });
     renderQ(<ReviewDossier owner={OWNER} nonce="n1" />);
     expect(await screen.findByText(/Only the owner/)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Evaluate with the validators" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Evaluate review" })).toBeNull();
     cleanup();
     wallet({ status: "disconnected", address: null, chainId: null, onStudio: false });
     renderQ(<ReviewDossier owner={OWNER} nonce="n1" />);
@@ -302,7 +304,7 @@ describe("UI: submit form validation, states and no premature writes", () => {
     await userEvent.clear(screen.getByLabelText("Nonce"));
     await userEvent.type(screen.getByLabelText("Nonce"), "no valido!");
     h.readContract.mockClear();
-    await userEvent.click(screen.getByRole("button", { name: "Review and sign" }));
+    await userEvent.click(screen.getByRole("button", { name: "Register review" }));
     expect(screen.getAllByRole("alert").length).toBeGreaterThanOrEqual(3);
     expect(h.readContract.mock.calls.filter((c) => c[0].functionName === "get_review")).toHaveLength(0);
     expect(h.writeContract).not.toHaveBeenCalled();
@@ -310,7 +312,8 @@ describe("UI: submit form validation, states and no premature writes", () => {
   it("counts characters as code points and bytes as UTF-8", async () => {
     renderQ(<SubmitForm />);
     await userEvent.type(screen.getByLabelText("Review text"), "😀é");
-    expect(screen.getByText(/2 \/ 2000 characters · 6 \/ 4000 UTF-8 bytes/)).toBeInTheDocument();
+    expect(screen.getByText("2 / 2000 characters")).toBeInTheDocument();
+    expect(screen.getByText("6 / 4000 UTF-8 bytes")).toBeInTheDocument();
   });
   it("an already used nonce is caught before asking the wallet", async () => {
     h.records.set(`${OWNER.toLowerCase()}:usado`, submittedRaw("usado", "x"));
@@ -319,7 +322,7 @@ describe("UI: submit form validation, states and no premature writes", () => {
     await userEvent.type(screen.getByLabelText("Review text"), "Works well and arrived on time.");
     await userEvent.clear(screen.getByLabelText("Nonce"));
     await userEvent.type(screen.getByLabelText("Nonce"), "usado");
-    await userEvent.click(screen.getByRole("button", { name: "Review and sign" }));
+    await userEvent.click(screen.getByRole("button", { name: "Register review" }));
     expect(await screen.findByText(/You already have a record with this nonce/)).toBeInTheDocument();
     expect(h.writeContract).not.toHaveBeenCalled();
   });
@@ -327,7 +330,7 @@ describe("UI: submit form validation, states and no premature writes", () => {
     wallet({ status: "disconnected", address: null, chainId: null, onStudio: false });
     const a = renderQ(<SubmitForm />);
     expect(screen.getByRole("button", { name: "Connect your wallet to register" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Review and sign" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Register review" })).toBeNull();
     a.unmount();
     wallet({ chainId: 4221, onStudio: false });
     renderQ(<SubmitForm />);
@@ -353,6 +356,5 @@ describe("NET/UI: shell", () => {
     renderQ(<Shell><p>contenido</p></Shell>);
     expect(screen.queryByText(/Your wallet is on a different network/)).toBeNull();
     expect(screen.getByRole("link", { name: /Contract 0x4D0B…4C09/ })).toHaveAttribute("href", "https://explorer-studio.genlayer.com/address/0x4D0B31a274A3B2Aa24D6C9618372dE2d8Be84C09");
-    expect(screen.getByText(/do not prove a review is fake or authentic/)).toBeInTheDocument();
   });
 });

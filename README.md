@@ -1,6 +1,6 @@
-# ReviewGuard — frontend for GenLayer Studio
+# TrustGuard — AI-powered review intelligence grounded in verifiable evidence
 
-Frontend (Next.js 16 + genlayer-js 2.0.0) for the **ReviewGuard** Intelligent Contract, deployed on GenLayer Studio:
+Frontend (Next.js 16 + genlayer-js 2.0.0) for the **ReviewGuard** Intelligent Contract (the contract keeps its name and address), deployed on GenLayer Studio:
 `0x4D0B31a274A3B2Aa24D6C9618372dE2d8Be84C09` · Studio network (chain 61999) · [explorer](https://explorer-studio.genlayer.com/address/0x4D0B31a274A3B2Aa24D6C9618372dE2d8Be84C09)
 
 Built on `genlayer-project-boilerplate`. The contract was **not modified** (`contracts/ReviewGuard.py` is the reference copy, SHA-256 `007862c0…cd59a`).
@@ -11,7 +11,7 @@ cd frontend
 npm install
 cp .env.example .env.local      # public values; already point to Studio and the deployed contract
 npm run dev                     # http://localhost:3000
-npm test                        # 179 tests (simulated)
+npm test                        # 186 tests (simulated)
 npm run build && npm start
 ```
 You need an EIP-1193 wallet (e.g. MetaMask) with Studio GEN to register/evaluate. Reading dossiers and the policy needs no wallet.

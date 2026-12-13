@@ -21,10 +21,10 @@ export default function ReviewPage() {
   const nonce = safeDecode(p.nonce);
   if (!isAddress(owner, { strict: false }) || !NONCE_RE.test(nonce)) {
     return (
-      <div className="space-y-3">
-        <h1 className="text-3xl">Invalid link</h1>
-        <p className="note note-bad">The owner address or the nonce has an invalid format.</p>
-        <Link href="/">← Back</Link>
+      <div className="wrap page-head">
+        <h1 className="h1">Invalid link</h1>
+        <p className="notice is-bad" style={{ marginTop: "1rem" }}>The owner address or the nonce has an invalid format.</p>
+        <p style={{ marginTop: "1rem" }}><Link href="/">Back to Examine</Link></p>
       </div>
     );
   }

@@ -4,24 +4,26 @@ import { reasonLabel } from "@/lib/reviewguard/labels";
 import type { Finding } from "@/lib/reviewguard/types";
 
 const KNOWN = ["PROMOTIONAL_CONTENT", "SPAM_LIKE_CONTENT", "INTERNAL_CONTRADICTION", "OFF_TOPIC_CONTENT"];
-const markClass = (code: string) => `mk mk-${KNOWN.includes(code) ? code : "UNKNOWN"}`;
+export const markClass = (code: string) => `mk mk-${KNOWN.includes(code) ? code : "UNKNOWN"}`;
 
 /**
  * Renders contract-returned text. Everything is passed to React as text nodes (never as HTML), so
  * markup or scripts inside a review are displayed literally and cannot alter the page.
  * Highlights use the contract's code-point offsets, re-verified here against the exact text.
  */
-export function EvidenceText({ text, findings }: { text: string; findings: Finding[] }) {
+export function EvidenceText({ text, findings, activeIndex = null }: { text: string; findings: Finding[]; activeIndex?: number | null }) {
   const { segments, unverified } = useMemo(() => buildEvidenceLayout(text, findings), [text, findings]);
   const present = [...new Set(findings.filter((_, i) => !unverified.includes(i)).map((f) => f.reasonCode))];
+  let order = 0;
 
   return (
     <div>
-      <p className="specimen" data-testid="specimen">
+      <p className="doc" data-testid="specimen">
         {segments.map((s, i) => {
           const codes = s.covers.map((c) => findings[c].reasonCode);
+          const active = activeIndex !== null && s.covers.includes(activeIndex);
           const body = codes.length ? (
-            <span className={codes.map(markClass).join(" ")} title={codes.map(reasonLabel).join(" + ")}>{s.text}</span>
+            <span className={codes.map(markClass).join(" ")} data-active={active} style={{ animationDelay: `${0.1 + order++ * 0.14}s` }} title={codes.map(reasonLabel).join(" + ")}>{s.text}</span>
           ) : (
             s.text
           );
@@ -36,14 +38,14 @@ export function EvidenceText({ text, findings }: { text: string; findings: Findi
         })}
       </p>
       {present.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted" aria-label="Mark legend">
+        <ul className="legend" aria-label="Mark legend" style={{ listStyle: "none", padding: 0 }}>
           {present.map((c) => (
-            <li key={c}><span className={`swatch ${markClass(c)}`} aria-hidden /> {reasonLabel(c)}</li>
+            <li key={c}><span className={markClass(c)} style={{ animation: "none" }}>{reasonLabel(c)}</span></li>
           ))}
         </ul>
       )}
       {unverified.length > 0 && (
-        <div className="note note-bad mt-4" role="alert">
+        <div className="notice is-bad" role="alert" style={{ marginTop: "1rem" }}>
           {unverified.length === 1 ? "One finding does not match" : `${unverified.length} findings do not match`} the exact text at the stated offsets, so {unverified.length === 1 ? "it is" : "they are"} not highlighted. Do not treat {unverified.length === 1 ? "it" : "them"} as valid evidence.
         </div>
       )}

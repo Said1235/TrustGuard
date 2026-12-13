@@ -24,18 +24,19 @@ export function LookupForm() {
 
   return (
     <section aria-labelledby="lookup-h">
-      <h2 id="lookup-h" className="text-xl">Find a record</h2>
-      <form onSubmit={go} className="mt-3 space-y-3">
-        <div>
-          <label className="label" htmlFor="lk-owner">Owner</label>
-          <input id="lk-owner" className="input mono" value={owner} onChange={(e) => setOwner(e.target.value)} placeholder={wallet.address ?? "0x…"} autoComplete="off" spellCheck={false} />
+      <h2 id="lookup-h" className="h3">Find a record</h2>
+      <p className="muted small" style={{ marginTop: ".5rem" }}>Records are keyed by the owner’s address and the nonce used to register them.</p>
+      <form onSubmit={go} style={{ marginTop: "1rem" }}>
+        <div className="field">
+          <label className="label" htmlFor="lk-owner">Owner address</label>
+          <input id="lk-owner" className="input is-mono" value={owner} onChange={(e) => setOwner(e.target.value)} placeholder={wallet.address ?? "0x…"} autoComplete="off" spellCheck={false} />
         </div>
-        <div>
+        <div className="field">
           <label className="label" htmlFor="lk-nonce">Nonce</label>
-          <input id="lk-nonce" className="input mono" value={nonce} onChange={(e) => setNonce(e.target.value)} autoComplete="off" spellCheck={false} />
+          <input id="lk-nonce" className="input is-mono" value={nonce} onChange={(e) => setNonce(e.target.value)} autoComplete="off" spellCheck={false} />
         </div>
         {err && <p className="err" role="alert">{err}</p>}
-        <button type="submit" className="btn">Open dossier</button>
+        <button type="submit" className="btn" style={{ marginTop: "1.25rem" }}>Open record</button>
       </form>
     </section>
   );

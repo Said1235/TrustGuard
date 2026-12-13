@@ -1,10 +1,10 @@
 {
-  "name": "ReviewGuard",
-  "short_name": "ReviewGuard",
+  "name": "TrustGuard",
+  "short_name": "TrustGuard",
   "description": "Verifiable evidence on reviews, on GenLayer Studio",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#e9eef0",
-  "theme_color": "#0b5d6b",
+  "background_color": "#eceff6",
+  "theme_color": "#1c2fe0",
   "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
 }

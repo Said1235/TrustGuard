@@ -5,7 +5,7 @@
 2. That the code deployed at `0x4D0B…4C09` is identical to the local file (see DEPLOYED_CONTRACT_VERIFICATION.md).
 3. The exact shape of a failed transaction's receipt on Studio: the contract code (`[EXPECTED] …`) is extracted from the leader receipt with a tolerant search (text/hex/base64). If it is not found, a generic failure is shown without inventing a cause.
 4. That the hash returned by the SDK is the one the explorer indexes (the `/tx/<hash>` URL pattern was observed on the explorer's own links; the link is labelled "Look up on the explorer").
-5. Visual rendering and responsive layout in a real browser: none was available (no screenshots). Prerendering (HTTP 200, HTML, headers) and jsdom DOM tests were verified, not the look at 375/768/1280/1440/1920 px. The design uses grid/flex with `overflow-wrap` and panels sized with `min(…, 94vw)`, but **please review it visually**.
+5. Visual rendering was checked in headless Chrome with a simulated RPC and wallet (TRUSTGUARD_VISUAL_QA.md): not in Safari or Firefox, not with a real wallet extension, and widths 375, 430, 1280, 1920 were checked for overflow only.
 
 **From the contract / network (not modified)**
 6. Records cannot be listed or searched: "My records" is the browser's local memory (lost if you clear data); to see someone else's record you need the owner and nonce.

@@ -4,13 +4,13 @@ import { Providers } from "./providers";
 import { Shell } from "@/components/Shell";
 
 export const metadata: Metadata = {
-  title: "ReviewGuard — verifiable evidence on reviews",
+  title: { default: "TrustGuard — AI-powered review intelligence grounded in verifiable evidence", template: "%s | TrustGuard" },
   description:
-    "Register a review, let GenLayer validators examine it against a fixed policy, and read the quoted evidence with SHA-256 fingerprints you can verify.",
+    "Examine review text against a public policy. Read the literal quotes behind every finding and verify the integrity of the evaluation.",
   icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
 };
 
-export const viewport: Viewport = { themeColor: "#0b5d6b", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#1c2fe0", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

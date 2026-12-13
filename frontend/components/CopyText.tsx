@@ -13,9 +13,9 @@ export function CopyText({ value, display, label }: { value: string; display?: s
     setTimeout(() => setDone("idle"), 1800);
   }
   return (
-    <span className="inline-flex items-center gap-2 align-middle">
+    <span style={{ display: "inline-flex", alignItems: "baseline", gap: ".6rem", flexWrap: "wrap" }}>
       <span className="mono" title={value}>{display ?? value}</span>
-      <button type="button" className="btn btn-quiet !min-h-0 !p-0 text-xs" onClick={copy} aria-label={`Copy ${label}`}>
+      <button type="button" className="link-btn small" onClick={copy} aria-label={`Copy ${label}`}>
         {done === "ok" ? "Copied" : done === "fail" ? "Copy failed" : "Copy"}
       </button>
     </span>
