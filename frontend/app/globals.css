@@ -2,6 +2,8 @@
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
 
 /* TrustGuard design system. Cobalt field, white exhibit sheets, highlighter marks.
    Light theme only: the product's centerpiece is a bright document on a quiet ground. */
@@ -251,3 +253,43 @@ a:hover { color: var(--cobalt-deep); }
 @media (min-width: 62rem) { .how-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 .check { display: flex; gap: .6rem; padding-block: .3rem; }
 .check svg { flex: none; margin-top: .2rem; }
+
+
+/* Policy page typography: Plus Jakarta Sans + JetBrains Mono, scoped to this page only.
+   Header, footer and the other pages keep the global TrustGuard type tokens. */
+.wrap-5xl { width: 100%; max-width: 64rem; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 2.5rem); }
+.policy {
+  --font-ui: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --muted: #475569;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.625;
+  color: var(--ink);
+}
+.policy .h1 { font-weight: 800; font-stretch: 100%; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.5rem); text-wrap: balance; }
+.policy .h2 { font-weight: 700; font-stretch: 100%; letter-spacing: -0.025em; line-height: 1.15; font-size: clamp(1.5rem, 1.2rem + 1vw, 1.875rem); text-wrap: balance; }
+.policy .h3 { font-weight: 700; font-stretch: 100%; letter-spacing: -0.01em; line-height: 1.3; font-size: 1.0625rem; }
+.policy .lede { font-size: 1.0625rem; line-height: 1.7; max-width: 58ch; color: var(--muted); }
+.policy .mono, .policy .chip .mono { font-family: var(--font-mono); font-size: .8125rem; letter-spacing: 0; }
+.policy .chip { font-size: .8125rem; padding: .25rem .8rem; }
+.policy-head { padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 4vw, 3rem); }
+.policy-head .lede { margin-top: 1.25rem; }
+.policy-head .chip { margin-top: 1.5rem; }
+.policy-body { --gap: clamp(3.5rem, 7vw, 5rem); }
+.policy .section-head { margin-bottom: 1.75rem; }
+.policy .section-head p { margin-top: .6rem; max-width: 60ch; color: var(--muted); font-size: 1rem; line-height: 1.65; }
+.policy .defs > div { padding-block: 1.75rem; gap: .75rem 3rem; }
+.policy .defs dd { font-size: 1rem; line-height: 1.65; color: var(--muted); max-width: 58ch; }
+.policy .defs .code { display: block; margin-top: .6rem; color: var(--muted); }
+.policy .mark-name { font-family: var(--font-ui); font-weight: 650; font-size: 1.0625rem; letter-spacing: -0.01em; white-space: normal; }
+.policy .mk { padding: .1em .4em; border-radius: 4px; }
+.policy .mark-name .mk { margin-left: -.4em; } /* keep the text, not the highlight, on the column's left edge */
+.policy .classes li { display: grid; grid-template-columns: auto 1fr; gap: .2rem 1.1rem; padding-block: 1.4rem; align-items: start; }
+.policy .classes p + p { margin-top: .25rem; color: var(--muted); line-height: 1.65; max-width: 58ch; }
+.policy .spec { gap: 0 4rem; }
+.policy .spec > div { padding-block: .85rem; }
+.policy .spec dt { font-size: .9375rem; color: var(--muted); }
+.policy .spec dd { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; font-weight: 600; font-size: .9375rem; min-width: 5ch; text-align: right; color: var(--ink); }
+.policy-contract { padding-block: clamp(2.5rem, 5vw, 3.5rem) clamp(2.5rem, 5vw, 4rem); }
+.policy-contract .row { margin-top: .75rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.5rem; }

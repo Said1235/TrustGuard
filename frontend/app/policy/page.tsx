@@ -22,16 +22,16 @@ export default function PolicyPage() {
     : [];
 
   return (
-    <>
-      <div className="wrap page-head">
-        <h1 className="h1" style={{ maxWidth: "16ch" }}>Clear rules. Inspectable evaluations.</h1>
-        <p className="lede muted" style={{ marginTop: "1rem" }}>
+    <div className="policy">
+      <header className="wrap-5xl policy-head">
+        <h1 className="h1">Clear rules.<br />Inspectable evaluations.</h1>
+        <p className="lede">
           Every evaluation runs against the same fixed policy, stored in the contract and read live from {NETWORK.name}.
         </p>
-        {p && <p style={{ marginTop: "1rem" }}><span className="chip chip-info">Policy version <span className="mono">{p.policyVersion}</span></span></p>}
-      </div>
+        {p && <p><span className="chip chip-info">Policy version <span className="mono">{p.policyVersion}</span></span></p>}
+      </header>
 
-      <div className="wrap" style={{ paddingBottom: "1rem" }}>
+      <div className="wrap-5xl">
         {q.isLoading && (
           <div className="stack" style={{ ["--gap" as string]: ".75rem" }} aria-busy="true">
             <p className="working">Reading the policy from the contract…</p>
@@ -47,33 +47,37 @@ export default function PolicyPage() {
         )}
 
         {p && (
-          <div className="stack" style={{ ["--gap" as string]: "3.5rem" }}>
+          <div className="stack policy-body">
             <section aria-labelledby="cats-h">
-              <h2 id="cats-h" className="h2">What the policy looks for</h2>
-              <p className="muted measure" style={{ marginTop: ".4rem" }}>An evaluation can quote text that fits one of these categories. Each category is marked in the text the way it appears here.</p>
-              <dl className="defs" style={{ marginTop: "1.5rem" }}>
+              <div className="section-head">
+                <h2 id="cats-h" className="h2">What the policy looks for</h2>
+                <p>An evaluation can quote text that fits one of these categories. Each category is marked in the text the way it appears here.</p>
+              </div>
+              <dl className="defs">
                 {p.reasonCodes.map((c) => (
                   <div key={c}>
                     <dt>
-                      <span className="h3 doc" style={{ whiteSpace: "normal" }}><span className={markClass(c)} style={{ animation: "none" }}>{REASON_INFO[c]?.label ?? c}</span></span>
-                      <span className="mono muted" style={{ display: "block", marginTop: ".5rem" }}>{c}</span>
+                      <span className="mark-name"><span className={markClass(c)} style={{ animation: "none" }}>{REASON_INFO[c]?.label ?? c}</span></span>
+                      <span className="mono code">{c}</span>
                     </dt>
-                    <dd className="muted measure" style={{ margin: 0 }}>{REASON_INFO[c]?.definition ?? "No description for this code in this version of the app."}</dd>
+                    <dd style={{ margin: 0 }}>{REASON_INFO[c]?.definition ?? "No description for this code in this version of the app."}</dd>
                   </div>
                 ))}
               </dl>
             </section>
 
             <section aria-labelledby="class-h">
-              <h2 id="class-h" className="h2">How a result is classified</h2>
-              <p className="muted measure" style={{ marginTop: ".4rem" }}>The model never chooses the classification. The contract derives it from the findings.</p>
-              <ul className="divide" style={{ listStyle: "none", padding: 0, margin: "1.25rem 0 0", borderTop: "1px solid var(--rule)", borderBottom: "1px solid var(--rule)" }}>
+              <div className="section-head">
+                <h2 id="class-h" className="h2">How a result is classified</h2>
+                <p>The model never chooses the classification. The contract derives it from the findings.</p>
+              </div>
+              <ul className="divide classes" style={{ listStyle: "none", padding: 0, margin: 0, borderTop: "1px solid var(--rule)", borderBottom: "1px solid var(--rule)" }}>
                 {p.classifications.map((c) => (
-                  <li key={c} style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: ".25rem 1rem", paddingBlock: "1.1rem", alignItems: "start" }}>
+                  <li key={c}>
                     <ClassIcon kind={c} size={28} />
                     <div>
                       <p className="h3">{CLASSIFICATION_INFO[c]?.label ?? c}</p>
-                      <p className="muted measure">{CLASSIFICATION_INFO[c]?.meaning ?? ""}</p>
+                      <p>{CLASSIFICATION_INFO[c]?.meaning ?? ""}</p>
                     </div>
                   </li>
                 ))}
@@ -81,8 +85,8 @@ export default function PolicyPage() {
             </section>
 
             <section aria-labelledby="limits-h2">
-              <h2 id="limits-h2" className="h2">Limits</h2>
-              <dl className="spec" style={{ marginTop: "1rem" }}>
+              <div className="section-head"><h2 id="limits-h2" className="h2">Limits</h2></div>
+              <dl className="spec">
                 {limits.map(([k, v]) => (
                   <div key={k}><dt>{k}</dt><span className="lead" aria-hidden /><dd>{v}</dd></div>
                 ))}
@@ -92,13 +96,15 @@ export default function PolicyPage() {
         )}
       </div>
 
-      <div style={{ marginTop: "3.5rem" }}><LimitationsBand /></div>
+      <div style={{ marginTop: "clamp(3.5rem, 7vw, 5rem)" }}><LimitationsBand narrow /></div>
 
-      <section className="wrap section" aria-labelledby="contract-h" style={{ paddingBlock: "2rem 1rem" }}>
+      <section className="wrap-5xl policy-contract" aria-labelledby="contract-h">
         <h2 id="contract-h" className="h3">Contract</h2>
-        <p className="small" style={{ marginTop: ".5rem" }}><CopyText value={CONTRACT_ADDRESS} label="contract address" /></p>
-        <p className="small" style={{ marginTop: ".35rem" }}><a href={contractExplorerUrl} target="_blank" rel="noopener noreferrer">View on the Studio explorer</a></p>
+        <div className="row">
+          <CopyText value={CONTRACT_ADDRESS} label="contract address" />
+          <a className="small" href={contractExplorerUrl} target="_blank" rel="noopener noreferrer">View on the Studio explorer</a>
+        </div>
       </section>
-    </>
+    </div>
   );
 }

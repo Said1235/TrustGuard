@@ -25,6 +25,7 @@ function NetworkNotice() {
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const w = useWallet();
+  const edge = path.startsWith("/policy") ? "wrap-5xl" : "wrap"; // header and footer share the page's content width
   const nav = [
     { href: "/", label: "Examine", active: path === "/" || path.startsWith("/review") },
     { href: "/policy", label: "Policy", active: path.startsWith("/policy") },
@@ -32,7 +33,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
       <header className="site-header">
-        <div className="wrap bar">
+        <div className={`${edge} bar`}>
           <Link href="/" aria-label="TrustGuard home" className="brand-link"><Wordmark /></Link>
           <nav aria-label="Main" className="nav">
             {nav.map((n) => (
@@ -65,7 +66,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <main style={{ flex: 1 }}>{children}</main>
 
       <footer className="site-footer">
-        <div className="wrap bar-row">
+        <div className={`${edge} bar-row`}>
           <span>TrustGuard runs on GenLayer Studio.</span>
           <Link href="/policy">Policy</Link>
           <a href={contractExplorerUrl} target="_blank" rel="noopener noreferrer" style={{ marginLeft: "auto" }}>

@@ -1,7 +1,7 @@
-export function LimitationsBand() {
+export function LimitationsBand({ narrow = false }: { narrow?: boolean }) {
   return (
     <section className="limits-band" aria-labelledby="limits-h">
-      <div className="wrap inner">
+      <div className={`${narrow ? "wrap-5xl" : "wrap"} inner`}>
         <h2 id="limits-h" className="h1" style={{ fontSize: "clamp(1.8rem, 1.2rem + 2.4vw, 2.9rem)" }}>
           Indicators, not verdicts.
         </h2>
